@@ -1338,7 +1338,7 @@ double Radiation::PPEmissivity(double x, void *par) {
   /* pi0 decay photon energy */
   double Eg = pow(10.,*(double *)par);
   if (EP <= m_p) return 0.;
-  double Tp = sqrt(EP * EP - m_p * m_p); 
+  double Tp = EP - m_p;
   double Tpth = 0.2797 * GeV_to_erg; 
   if (Tp <= Tpth) return 0.;
   if (Eg <= GetMinimumGammaEnergy(Tp)) return 0.;
@@ -1855,7 +1855,7 @@ double Radiation::PPEmissivityKelner(double x, void *par) {
   /* pi0 decay photon energy */
   double Eg = pow(10.,*(double *)par);
   if (EP <= m_p) return 0.;
-  double Tp = sqrt(EP * EP - m_p * m_p); 
+  double Tp = EP - m_p;
   double Tpth = 0.2797 * GeV_to_erg; 
   if (Tp <= Tpth) return 0.;
   if (Eg <= GetMinimumGammaEnergy(Tp)) return 0.;
@@ -2126,7 +2126,7 @@ double Radiation::NeutrinoFlux1(double energy_proton, void *par) {
     
     // Convert the energy to the real value again
     energy_proton = pow(10, energy_proton);        
-    double Tp = sqrt(energy_proton * energy_proton - m_p * m_p);
+    double Tp = energy_proton - m_p;
     double NuclearEnhancement = CalculateEpsilon(Tp, current_mass_number);
     
     double sigma = InelasticPPXSectionKaf(Tp);   // calculate the cross section
@@ -2158,7 +2158,7 @@ double Radiation::NeutrinoFlux2(double energy_proton, void *par) {
     
     // Convert the energy to the real value again
     energy_proton = pow(10, energy_proton);        
-    double Tp = sqrt(energy_proton * energy_proton - m_p * m_p);
+    double Tp = energy_proton - m_p;
     
     double sigma = InelasticPPXSectionKaf(Tp);   // calculate the cross section
     //double sigma = InelasticPPXSectionKelner(energy_proton);  // Cross section from Kelner
